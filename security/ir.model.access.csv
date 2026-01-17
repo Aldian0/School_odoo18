@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_db_school_db_school,db_school.db_school,model_db_school_db_school,base.group_user,1,1,1,1
+
+access_user_college_dashboard,access_user_college_dashboard,model_college_dashboard,db_school.group_school_user,1,0,0,0
+
+access_opr_college_dashboard,access_opr_college_dashboard,model_college_dashboard,db_school.group_school_opr,1,1,1,0
+
+access_admin_college_dashboard,access_admin_college_dashboard,model_college_dashboard,db_school.group_school_admin,1,1,1,1

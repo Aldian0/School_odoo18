@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- LIST VIEW -->
+    <record id="view_college_dashboard_list" model="ir.ui.view">
+        <field name="name">college.dashboard.list</field>
+        <field name="model">college.dashboard</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="total_students"/>
+                <field name="total_faculty"/>
+                <field name="total_courses"/>
+                <field name="total_departments"/>
+                <field name="classes_running_today"/>
+                <field name="new_admissions_month"/>
+                <field name="total_graduated"/>
+                <field name="attendance_present"/>
+                <field name="attendance_absent"/>
+                <field name="attendance_percent"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_college_dashboard_form" model="ir.ui.view">
+        <field name="name">college.dashboard.form</field>
+        <field name="model">college.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="College Dashboard" create="0" edit="0">
+                <sheet>
+                    <h1><field name="name"/></h1>
+
+                    <group>
+                        <group>
+                            <field name="total_students"/>
+                            <field name="total_faculty"/>
+                        </group>
+                        <group>
+                            <field name="total_courses"/>
+                            <field name="total_departments"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="classes_running_today"/>
+                            <field name="new_admissions_month"/>
+                        </group>
+                        <group>
+                            <field name="total_graduated"/>
+                            <field name="attendance_percent"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="attendance_present"/>
+                        <field name="attendance_absent"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW -->
+<record id="view_college_dashboard_kanban" model="ir.ui.view">
+    <field name="name">college.dashboard.kanban</field>
+    <field name="model">college.dashboard</field>
+    <field name="arch" type="xml">
+        <kanban>
+            <!-- REQUIRED: declare fields to avoid undefined.value error -->
+            <field name="total_students"/>
+            <field name="total_faculty"/>
+            <field name="total_courses"/>
+            <field name="total_departments"/>
+            <field name="classes_running_today"/>
+            <field name="new_admissions_month"/>
+            <field name="total_graduated"/>
+            <field name="attendance_present"/>
+            <field name="attendance_absent"/>
+            <field name="attendance_percent"/>
+
+            <templates>
+                <t t-name="kanban-box">
+                    <div class="o_kanban_record p-3">
+
+                        <h4>College ERP — Overview</h4>
+
+                        <!-- Row 1 -->
+                        <div class="row mt-3">
+                            <div class="col-3">
+                                <div class="o_stat_card p-3">
+                                    <div class="o_stat_label">Total Students</div>
+                                    <div class="o_stat_value">
+                                        <t t-esc="record.total_students.raw_value"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-3">
+                                <div class="o_stat_card p-3">
+                                    <div class="o_stat_label">Total Faculties / Teachers</div>
+                                    <div class="o_stat_value">
+                                        <t t-esc="record.total_faculty.raw_value"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-3">
+                                <div class="o_stat_card p-3">
+                                    <div class="o_stat_label">Total Courses</div>
+                                    <div class="o_stat_value">
+                                        <t t-esc="record.total_courses.raw_value"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-3">
+                                <div class="o_stat_card p-3">
+                                    <div class="o_stat_label">Total Departments</div>
+                                    <div class="o_stat_value">
+                                        <t t-esc="record.total_departments.raw_value"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="row mt-3">
+                            <div class="col-3">
+                                <div class="o_stat_card p-3">
+                                    <div class="o_stat_label">Classes Running Today</div>
+                                    <div class="o_stat_value">
+                                        <t t-esc="record.classes_running_today.raw_value"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-3">
+                                <div class="o_stat_card p-3">
+                                    <div class="o_stat_label">New Admissions (This Month)</div>
+                                    <div class="o_stat_value">
+                                        <t t-esc="record.new_admissions_month.raw_value"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-3">
+                                <div class="o_stat_card p-3">
+                                    <div class="o_stat_label">Graduated Students</div>
+                                    <div class="o_stat_value">
+                                        <t t-esc="record.total_graduated.raw_value"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-3">
+                                <div class="o_stat_card p-3">
+                                    <div class="o_stat_label">Attendance Today</div>
+                                    <div class="o_stat_value">
+                                        <t t-esc="record.attendance_present.raw_value"/> /
+                                        <t t-esc="record.attendance_absent.raw_value"/>
+                                        <div class="small">
+                                            (<t t-esc="record.attendance_percent.raw_value"/>%)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+     <!-- SEARCH VIEW -->
+    <record id="college_dashboard_search" model="ir.ui.view">
+    <field name="name">college.dashboard.search</field>
+    <field name="model">college.dashboard</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+        </search>
+    </field>
+</record>
+
+    <!-- ACTION + MENU -->
+    <record id="college_dashboard_action" model="ir.actions.act_window">
+        <field name="name">College Dashboard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">college.dashboard</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p>Dashboard of college statistics and analytics.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_student_management_categ" name="Student Management" parent="student_menu_categ" sequence="10"/>
+    <menuitem id="menu_college_dashboard_action" name="Dashboard" parent="menu_student_management_categ" action="college_dashboard_action" sequence="20"/>
+
+</odoo>

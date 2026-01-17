@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="db_school_menu_root" name="College ERP" sequence="0" web_icon="db_school,static/description/icon.png"/>
+    <menuitem id="student_menu_categ" name="Student" parent="db_school_menu_root" sequence="10"/>
+
+</odoo>
